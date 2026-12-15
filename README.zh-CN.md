@@ -162,6 +162,13 @@ npm run dev
 
 前端地址是 `http://localhost:5173`。
 
+> [!WARNING]
+> **已知的 CORS 问题。** 后端目前没有注册任何 CORS 中间件。前端（5173 端口）和 API（4000 端口）不同源，浏览器会拦截前端发出的 API 请求：页面能打开，但登录和数据请求都会失败。向 API 发预检请求时，返回 200，但没有任何 `Access-Control-Allow-*` 响应头。
+>
+> - API 本身是正常的。CORS 只在浏览器里生效，用 `curl` 或 Postman 请求不受影响。
+> - 在中间件注册之前，设置 `FRONTEND_URL` 或 `CORS_ORIGIN` 都不会起作用。
+> - 修复方法是在 `src/server.js` 里注册已经安装的 `cors` 包，并使用现有的 `allowedOrigins` 列表，详见 [后续可以改进的地方](#后续可以改进的地方)。
+
 其他前端脚本：
 
 ```bash
@@ -188,8 +195,8 @@ npm run lint
 | `MONGODB_URI` | MongoDB 连接串，缺失时服务直接退出 | 是 | `mongodb://127.0.0.1:27017/nexcart_demo` |
 | `JWT_SECRET` | JWT 签名密钥 | 是 | `change_me_to_a_long_random_string` |
 | `JWT_EXPIRES_IN` | token 有效期 | 否（默认 `1d`） | `1d` |
-| `FRONTEND_URL` | 前端域名，可用逗号分隔多个，会被收集进 CORS 白名单 | 否 | `http://localhost:5173` |
-| `CORS_ORIGIN` | 额外允许的域名，可用逗号分隔。`.env.example` 里没有这一项。 | 否 | `https://example.com` |
+| `FRONTEND_URL` | 前端域名，可用逗号分隔多个，会被收集进 CORS 白名单（目前不生效，见上文 CORS 说明） | 否 | `http://localhost:5173` |
+| `CORS_ORIGIN` | 额外允许的域名，可用逗号分隔。`.env.example` 里没有这一项，目前不生效。 | 否 | `https://example.com` |
 | `APP_ENV` | 运行环境名。只有值为 `development` 时才会在响应里返回错误详情。 | 否（默认 `local`） | `local` |
 | `AUTH_PROVIDER` | `local` 或 `cognito`。`cognito` 目前只打日志，签发的仍是本地 JWT。 | 否（默认 `local`） | `local` |
 | `AWS_REGION` | AWS 区域 | 否（默认 `us-east-1`） | `us-east-1` |

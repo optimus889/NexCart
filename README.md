@@ -162,6 +162,13 @@ npm run dev
 
 The app runs on `http://localhost:5173`.
 
+> [!WARNING]
+> **Known CORS issue.** The backend does not register any CORS middleware yet. The frontend (port 5173) and the API (port 4000) are different origins, so the browser blocks the frontend's API calls. The page loads, but sign-in and data requests fail. A preflight request to the API returns 200 with no `Access-Control-Allow-*` headers.
+>
+> - The API itself works. Requests from `curl` or Postman are not affected, because CORS is enforced only by browsers.
+> - Setting `FRONTEND_URL` or `CORS_ORIGIN` has no effect until the middleware is registered.
+> - The fix is to register the already-installed `cors` package in `src/server.js` using the existing `allowedOrigins` list. See [Possible Improvements](#possible-improvements).
+
 Other frontend scripts:
 
 ```bash
@@ -188,8 +195,8 @@ Both apps ship a `.env.example`. Copy it to `.env`. `.env` files are git-ignored
 | `MONGODB_URI` | MongoDB connection string. The server exits if it is missing. | Yes | `mongodb://127.0.0.1:27017/nexcart_demo` |
 | `JWT_SECRET` | Secret used to sign JWTs | Yes | `change_me_to_a_long_random_string` |
 | `JWT_EXPIRES_IN` | Token lifetime | No (default `1d`) | `1d` |
-| `FRONTEND_URL` | Frontend origin(s), comma-separated. Collected into the CORS allow-list. | No | `http://localhost:5173` |
-| `CORS_ORIGIN` | Extra allowed origin(s), comma-separated. Not in `.env.example`. | No | `https://example.com` |
+| `FRONTEND_URL` | Frontend origin(s), comma-separated. Collected into the CORS allow-list (no effect yet, see the CORS note above). | No | `http://localhost:5173` |
+| `CORS_ORIGIN` | Extra allowed origin(s), comma-separated. Not in `.env.example`. No effect yet. | No | `https://example.com` |
 | `APP_ENV` | Environment name. Error details are returned only when it is `development`. | No (default `local`) | `local` |
 | `AUTH_PROVIDER` | `local` or `cognito`. `cognito` only logs for now; tokens are still local JWTs. | No (default `local`) | `local` |
 | `AWS_REGION` | AWS region | No (default `us-east-1`) | `us-east-1` |
