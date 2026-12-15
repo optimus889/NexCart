@@ -144,7 +144,7 @@ npm run seed:alerts
   |----------|--------|------|
   | Consumer | `consumer` | `123456` |
   | Merchant | `merchant` | `123456` |
-  | Admin | `admin` | `123456` |
+  | Administrator | `admin` | `123456` |
 
 - `seed:users`、`seed:products`、`seed:alerts` 可以重复执行，已存在的数据会被更新或跳过。
 - `seed:orders` 每执行一次都会新增一批随机订单。

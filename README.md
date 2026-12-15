@@ -144,7 +144,7 @@ npm run seed:alerts
   |------|----------|----------|
   | Consumer | `consumer` | `123456` |
   | Merchant | `merchant` | `123456` |
-  | Admin | `admin` | `123456` |
+  | Administrator | `admin` | `123456` |
 
 - `seed:users`, `seed:products` and `seed:alerts` are safe to re-run. They update or skip records that already exist.
 - `seed:orders` adds a new batch of random orders every time it runs.
